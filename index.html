@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tacos La Alcarria - Ranking</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Tacos La Alcarria - Ranking</h1>
+
+  <!-- Controles -->
+  <div class="controles">
+    <button id="btnTema">Modo oscuro</button>
+    <input type="file" id="archivo" accept=".csv" multiple>
+    <button id="btnVer">Ver datos insertados</button>
+    <button id="btnBorrar">Borrar datos</button>
+  </div>
+
+  <!-- Lista de CSV insertados (oculta hasta pulsar "Ver datos insertados") -->
+  <section id="panelDatos" hidden>
+    <h2>CSV insertados</h2>
+    <ul id="listaCSV"></ul>
+  </section>
+
+  <!-- Tablas de ranking -->
+  <div class="tablas">
+    <section>
+      <h2>Ranking de productos</h2>
+      <table>
+        <thead><tr><th>#</th><th>Nombre</th><th>Cantidad</th></tr></thead>
+        <tbody id="tablaProductos"></tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Ranking de ingredientes y extras</h2>
+      <table>
+        <thead><tr><th>#</th><th>Nombre</th><th>Cantidad</th></tr></thead>
+        <tbody id="tablaIngredientes"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
