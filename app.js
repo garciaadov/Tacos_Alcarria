@@ -1,6 +1,5 @@
 // Claves de localStorage
 const CLAVE_CSVS = 'tacos_csvs'; // lista de CSV: [{ nombre, fecha, contenido }]
-const CLAVE_TEMA = 'tacos_tema';
 
 // ---------- Guardado de la lista de CSV ----------
 function leerCSVs() {
@@ -18,20 +17,6 @@ function guardarCSVs(lista) {
   try { localStorage.setItem(CLAVE_CSVS, JSON.stringify(lista)); return true; }
   catch { alert('No caben más datos en el navegador (límite ~5 MB).'); return false; }
 }
-
-// ---------- Tema claro / oscuro ----------
-const btnTema = document.getElementById('btnTema');
-
-function aplicarTema(tema) {
-  document.body.classList.toggle('oscuro', tema === 'oscuro');
-  btnTema.textContent = tema === 'oscuro' ? 'Modo claro' : 'Modo oscuro';
-}
-
-btnTema.addEventListener('click', () => {
-  const nuevo = document.body.classList.contains('oscuro') ? 'claro' : 'oscuro';
-  localStorage.setItem(CLAVE_TEMA, nuevo);
-  aplicarTema(nuevo);
-});
 
 // ---------- Parser de CSV ----------
 // Recorre carácter a carácter. Soporta comillas, comas y saltos de línea dentro de comillas
@@ -223,5 +208,4 @@ document.getElementById('btnBorrar').addEventListener('click', () => {
 });
 
 // ---------- Al cargar la página ----------
-aplicarTema(localStorage.getItem(CLAVE_TEMA) || 'claro');
 mostrar();

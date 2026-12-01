@@ -1,27 +1,24 @@
-/* Colores del modo claro */
 :root {
-  --fondo: #ffffff;
-  --texto: #222222;
-  --borde: #cccccc;
-  --cabecera: #f0f0f0;
-}
-
-/* Colores del modo oscuro */
-body.oscuro {
-  --fondo: #1e1e1e;
-  --texto: #eeeeee;
-  --borde: #444444;
-  --cabecera: #2c2c2c;
+  --neon: #b026ff;
+  --brillo: 0 0 8px #b026ff, 0 0 20px #b026ff66;
 }
 
 body {
-  background: var(--fondo);
-  color: var(--texto);
-  font-family: sans-serif;
+  background: #000;
+  color: #eee;
+  font-family: system-ui, sans-serif;
   max-width: 1000px;
   margin: 0 auto;
   padding: 16px;
 }
+
+/* Logo pegado a la esquina superior izquierda de la ventana */
+.logo { position: absolute; top: 16px; left: 16px; width: 160px; }
+/* En pantallas estrechas no cabe al lado: va encima del título */
+@media (max-width: 1350px) { .logo { position: static; } }
+
+h1 { color: var(--neon); text-shadow: var(--brillo); }
+h2 { color: #e8dcc0; }
 
 .controles {
   display: flex;
@@ -31,13 +28,25 @@ body {
   margin-bottom: 20px;
 }
 
+/* Botones (también el de elegir archivo) */
+button, ::file-selector-button {
+  background: #000;
+  color: var(--neon);
+  border: 1px solid var(--neon);
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: .2s;
+}
+button:hover, ::file-selector-button:hover { background: var(--neon); color: #000; box-shadow: var(--brillo); }
+
 /* Lista de CSV insertados */
 #listaCSV li {
   display: flex;
   justify-content: space-between;
   gap: 10px;
   padding: 6px 0;
-  border-bottom: 1px solid var(--borde);
+  border-bottom: 1px solid #333;
 }
 
 /* Dos tablas lado a lado (una debajo de otra en móvil) */
@@ -50,19 +59,12 @@ body {
 table {
   width: 100%;
   border-collapse: collapse;
+  box-shadow: var(--brillo);
 }
 
-th, td {
-  border: 1px solid var(--borde);
-  padding: 6px 8px;
-  text-align: left;
-}
-
-th {
-  background: var(--cabecera);
-}
+th, td { border: 1px solid #333; padding: 6px 8px; text-align: left; }
+th { background: #1a0026; color: var(--neon); }
+tr:hover td { background: #1a0026; }
 
 /* La columna de cantidad alineada a la derecha */
-td:last-child, th:last-child {
-  text-align: right;
-}
+td:last-child, th:last-child { text-align: right; }
